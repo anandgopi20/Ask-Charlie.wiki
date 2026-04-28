@@ -1,5 +1,7 @@
 # Ask Charlie — Project Wiki
 
+
+
 > AI-powered campus guide for University of New Haven, running locally on Ollama.
 
 ## Pages
@@ -21,3 +23,5 @@
 Ask Charlie is a RAG-based AI assistant built for UNH students.
 It answers questions about professors, courses, dining, campus, IT, and more —
 all running locally with no cloud dependency.
+
+Initial Home page setup
