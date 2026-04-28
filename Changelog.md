@@ -9,3 +9,13 @@
 - logs/queries.jsonl — one JSON line per question (name, intent, response time)
 - Atomic memory writes — no corruption if app crashes
 - Ollama retry — 3 attempts with exponential backoff
+
+## 2025-04-28/7:40 #Index.html Update
+### Added
+- Name gate overlay on first visit — navy/gold UNH theme
+- "Before you get to me — I need a name" prompt
+- Name persists in localStorage — never asked twice
+- Welcome heading personalised: "Hey Anand, I'm Charlie"
+- User message avatars show initials (AN)
+- Sidebar shows "Chatting as Anand"
+- Bottom hint bar shows current user name
