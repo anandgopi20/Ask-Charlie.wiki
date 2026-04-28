@@ -18,7 +18,7 @@
 - Welcome heading personalised: "Hey Anand, I'm Charlie"
 
 
-## 2025-04-28/7:%* #Errors
+## 2025-04-28/7:58 #Errors
 
 Added a name gate so users must enter their name before accessing the chatbot. The greeting is now personalized (e.g., “Hey Anand — ask me anything about UNH”).
 
