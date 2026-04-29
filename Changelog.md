@@ -1,5 +1,5 @@
 ##April 28, 2026
-Name Gate + Personal Welcome
+Name Gate
 
 Added a new welcome screen before students can access Charlie
 Students see the prompt: "Before you get to me — I need a name."
