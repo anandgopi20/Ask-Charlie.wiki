@@ -80,7 +80,7 @@ GET /hello — Returns a greeting or tells the frontend to show the name gate
 GET /ready — Returns loading status until the FAISS index is ready; useful for startup loading screens
 
 
-##April 27, 2026
+## ##April 27, 2026
 Smart Query Rewriting
 
 Charlie now rewrites vague questions for better accuracy
@@ -135,7 +135,7 @@ Old filters incorrectly blocked valid academic terms like cybersecurity and ethi
 Now harmful intent is blocked without affecting legitimate academic topics
 
 
-##April 20, 2026
+### ##April 20, 2026
 Full Course Catalog Added
 Added curriculum data for 24 programs
 Data Science MS includes: core courses, electives, and capstone options
@@ -147,7 +147,7 @@ Runs weekly or on demand
 Dining Knowledge Expanded
 Added: locations, hours, meal equivalency, allergen-free options, and dietitian contact info
 
-##April 10, 2026
+### ##April 10, 2026
 Initial Launch:Ask Charlie launched publicly
 
 ###Stack:
