@@ -1,163 +1,160 @@
-# ##April 28, 2026
-Name Gate
+# Changelog — Ask Charlie
 
-Added a new welcome screen before students can access Charlie
-Students see the prompt: "Before you get to me — I need a name."
-After entering their first name, Charlie opens with a personalized greeting:
+> All changes, fixes, and improvements across every version.
+> Most recent first.
 
-"Hey Anand, ask me anything about UNH 🎓"
+---
 
-Welcome title updates to: "Hey Anand, I'm Charlie"
-Sidebar displays: "Chatting as Anand"
-User initials appear in chat bubbles
-Bottom bar shows the active user's name
+## April 28, 2026
 
-Name Reset Logic (Updated)
+### Name Gate
+- Added a welcome screen before students can access Charlie
+- Students see: *"Before you get to me — I need a name"*
+- After entering their name, Charlie opens with a personalized greeting
+  > *"Hey Anand, ask me anything about UNH 🎓"*
+- Welcome title updates to: **"Hey Anand, I'm Charlie"**
+- Sidebar displays: **"Chatting as Anand"**
+- User initials appear in chat bubbles
+- Bottom bar shows the active user's name
 
-Problem: Name was stored in localStorage, so the same student persisted after a page refresh — bad for demos or shared devices
-Fix: Switched storage to sessionStorage
-Result:
+### Name Reset Logic
+- **Problem:** Name was stored in `localStorage` — same student persisted after refresh (bad for demos)
+- **Fix:** Switched to `sessionStorage`
+- **Result:** Refreshing prompts for a name again — perfect for shared devices and campus demos
 
-Refreshing the page prompts for a name again
-A new student can use Charlie instantly
-No permanent name is saved
+### Switch User Button
+- Added **Switch User** button in the sidebar
+- Clears saved name, session data, and memory
+- Reloads Charlie fresh — ideal for open house events and demos
 
-Switch User Button
+### Logging System
+Charlie now auto-creates two log files on startup:
 
-Added a Switch User button in the sidebar
-What it does:
+| File | What it tracks |
+|---|---|
+| `logs/charlie.log` | Startup, errors, requests, warnings — rotates at 10 MB |
+| `logs/queries.jsonl` | One JSON line per question — name, question, intent, confidence, response time |
 
-Clears the saved name
-Clears session data
-Resets memory
-Reloads Charlie fresh
+### New API Endpoints
 
-Ideal for campus demos and open house events
+| Endpoint | Purpose |
+|---|---|
+| `POST /register` | Saves student name when entered in name gate |
+| `GET /hello` | Returns greeting or signals frontend to show name gate |
+| `GET /ready` | Returns 503 until FAISS index is built — useful for loading screens |
 
-Logging System
-Charlie now automatically creates two log files:
+### Bug Fixes
 
-logs/charlie.log — Tracks:
+**JavaScript startup error**
+- Problem: Input box and send button stopped working on some page loads
+- Cause: Functions were called before they were defined
+- Fix: Reordered frontend JavaScript so all declarations come first
 
-Server startup
-Errors
-Requests
-Warnings
-Auto-rotates at 10MB
+**Ollama streaming error**
+- Problem: Retry logic broke async stream responses
+- Fix: Rebuilt streaming loop for stable token-by-token output
 
+**Memory corruption risk**
+- Problem: If Charlie crashed mid-write, `memory.json` could corrupt
+- Fix: Implemented atomic writes — writes to `.tmp` first, then renames
 
-logs/queries.jsonl — Stores one line per question:
+---
 
-Student name
-Question asked
-Intent detected
-Confidence score
-Response speed
-Useful for improving Charlie over time
+## April 27, 2026 
 
-Bug Fixes
-JavaScript Startup Error
+### Smart Query Rewriting
+- Charlie rewrites vague questions before searching
+- Example: `"who runs ds"` → `"Who is the coordinator for the Data Science MS program at UNH?"`
+- Result: Much more accurate answers from casual student questions
 
-Problem: Some page loads caused the input box / send button to stop working
-Cause: Functions were called before they were defined
-Fix: Reordered frontend JavaScript safely
+### Metadata Filtering
+- Knowledge chunks are tagged by category: `professor` `dining` `it` `admissions` `building` `career` `course`
+- Charlie only searches the relevant category per question
+- Example: A dining question searches dining chunks only — faster and more precise
 
-Ollama Streaming Error
+### Dynamic Prompting
+Charlie changes response style based on detected intent:
 
-Problem: Retry logic broke async stream responses
-Fix: Rebuilt the streaming loop for stable token output
+| Intent | Response style |
+|---|---|
+| Professor | Profile card with name, dept, phone, email, office |
+| Dining | Hours + locations + meal plan options |
+| IT Support | Step-by-step instructions |
+| Career | CDC info + Handshake guidance |
 
-Memory Corruption Risk
+### Session Memory
+- Charlie remembers context within a conversation
+- Example: If a student asked about Data Science, follow-up questions stay in context
+- Stored in: `data/memory.json`
 
-Problem: If Charlie crashed during a write, the memory file could corrupt
-Fix: Implemented atomic memory writes
+### Confidence Scoring
+- If Charlie has weak evidence, it hedges its response
+- Example phrases: *"I believe…"* / *"You may want to confirm with…"*
+- Prevents hallucinations when data is limited
 
+---
 
-New API Endpoints
+## April 25, 2026 
+### FAISS Semantic Search
+- Replaced basic keyword search with vector search
+- Example: *"who teaches AI"* finds the correct professor even without exact word matches
+- 384-dimension embeddings via `all-MiniLM-L6-v2`
 
-POST /register — Saves student name when entered
-GET /hello — Returns a greeting or tells the frontend to show the name gate
-GET /ready — Returns loading status until the FAISS index is ready; useful for startup loading screens
+### CrossEncoder Reranking
+- Added a second-pass reranker after vector search
+- Reads question + each result together and scores more carefully
+- Keeps top 4 most relevant results from the initial 8
 
+### LRU Cache
+- Repeated questions now answer instantly
+- Caches the 200 most recent unique searches
 
-## ##April 27, 2026
-Smart Query Rewriting
+### Thread Safety
+- Added locks to shared memory and search data
+- Prevents race conditions during simultaneous requests
 
-Charlie now rewrites vague questions for better accuracy
-Example: "who runs ds" → "Who is the coordinator for the Data Science MS program at UNH?"
-Result: Much better answers from casual student questions
+### Smarter Guardrails
+- Old filters incorrectly blocked valid academic terms like *cybersecurity* and *ethical hacking*
+- Fixed: harmful intent is now blocked without affecting legitimate academic topics
+- Added 3-tier system: UNH topics → student-helpful redirects → off-topic blocks
 
-Metadata Filtering
+---
 
-Knowledge is tagged by category:
+## April 20, 2026 
 
-Professor, Dining, IT, Admissions, Buildings, Career, Courses
+### Full Course Catalog
+- Added curriculum data for 24 programs
+- Data Science MS includes: core courses, electives, and capstone options
 
-Charlie only searches the relevant category
-Example: A dining question searches dining data only — faster and more accurate
+### All 143 Programs
+- Charlie can now accurately answer: *"What programs does UNH offer?"*
 
-Dynamic Prompting
+### Auto-refresh Script
+- Created `update_data.py` — re-scrapes professors and courses on demand
+- Runs automatically every 7 days in the background
 
-Charlie changes response style based on topic:
+### Dining Knowledge Expanded
+- Added: locations, hours, meal equivalency, allergen-free options, dietitian contact
 
-Professors → Profile cards
-Dining → Hours + meal plans
-IT → Step-by-step help
-Career → CDC + Handshake guidance
+---
 
-Session Memory
-Charlie remembers context during a conversation
-Example: If a student asked about Data Science earlier, follow-up questions stay in context
-Saved in: data/memory.json
+## April 10, 2026 — Initial Launch
 
-Confidence Scoring
-If Charlie has weak evidence, it responds carefully
-Example phrases: "I believe…" / "You may want to confirm with…"
-Prevents hallucinations
+Ask Charlie launched publicly 🎉
 
-##April 25, 2026
-FAISS Semantic Search
+**Stack**
+| Layer | Technology |
+|---|---|
+| Frontend | HTML/CSS/JS hosted on Netlify |
+| Backend | FastAPI on Railway |
+| LLM | Gemini 2.5 Flash Lite via OpenRouter |
 
-Replaced keyword search with vector search
-Example: "who teaches AI" can find the correct professor even without exact wording
+**Initial knowledge base**
+- 2,302 faculty and staff records
+- Admissions information
+- Professor directory
+- Dining options
+- IT support
+- Campus life
 
-Reranking
-Added a CrossEncoder reranker
-Improves the quality of top search results
-LRU Cache
-Repeated questions now answer instantly
-Caches the most recent 200 unique searches
-Thread Safety
-Added locks to shared memory and search data
-Prevents collisions during live chat
-Smarter Guardrails
-Old filters incorrectly blocked valid academic terms like cybersecurity and ethical hacking
-Now harmful intent is blocked without affecting legitimate academic topics
-
-
-### ##April 20, 2026
-Full Course Catalog Added
-Added curriculum data for 24 programs
-Data Science MS includes: core courses, electives, and capstone options
-All 143 Programs Added
-Charlie can now accurately answer: "What programs does UNH offer?"
-update_data.py
-Created an auto-refresh script for professors and courses
-Runs weekly or on demand
-Dining Knowledge Expanded
-Added: locations, hours, meal equivalency, allergen-free options, and dietitian contact info
-
-### ##April 10, 2026
-Initial Launch:Ask Charlie launched publicly
-
-###Stack:
-Frontend: Netlify
-Backend: Railway
-FastAPI, OpenRouter, Gemini 2.5 Flash Lite
-###Initial Knowledge Base:
-2,302 faculty/staff
-Admissions
-Professors
-Dining
-IT support
-Campus life
+---
