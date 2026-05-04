@@ -24,4 +24,12 @@ Ask Charlie is a RAG-based AI assistant built for UNH students.
 It answers questions about professors, courses, dining, campus, IT, and more —
 all running locally with no cloud dependency.
 
-Initial Home page setup
+Built as a graduate research project at the University of New Haven's
+ECECS department, Ask Charlie was designed to solve a real problem —
+students often struggle to find accurate, fast answers about campus life,
+programs, and administrative processes.
+
+Unlike a general AI, Charlie only answers from verified UNH data —
+real faculty records, the official course catalog, live web pages, and
+campus resources. If it doesn't know, it says so and points you to the
+right office instead of guessing.
