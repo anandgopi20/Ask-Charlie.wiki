@@ -11,7 +11,7 @@
 - [[API-Reference]] — all endpoints documented
 - [[Setup-Guide]] — how to install and run locally
 - [[Roadmap]] — planned features
-
+- [[Feedback]] - Feedback Collected
 ## Project Info
 
 | Field | Detail |
