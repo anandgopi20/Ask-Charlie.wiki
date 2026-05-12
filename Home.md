@@ -6,6 +6,7 @@
 
 ## Pages
 
+- [[Poster]]
 - [[Changelog]] — version history of every change
 - [[Architecture]] — how the RAG pipeline works
 - [[API-Reference]] — all endpoints documented
